@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 상업 전공 임용후보자 선정경쟁시험 CBT 시스템</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif, 'Malgun Gothic';
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.7;
+            padding: 0;
+            margin: 0;
+        }
+        header {
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 25px 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        header p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            color: #bdc3c7;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px 100px 20px;
+        }
+        .section-title {
+            background-color: #34495e;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .question-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+        }
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .question-number {
+            font-size: 16px;
+            font-weight: 700;
+            color: #2b6cb0;
+        }
+        .question-point {
+            font-size: 13px;
+            background-color: #ebf8ff;
+            color: #2b6cb0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .question-body {
+            font-size: 15px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .box-content {
+            background-color: #f7fafc;
+            border-left: 4px solid #4a5568;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 14.5px;
+            border-radius: 0 6px 6px 0;
+        }
+        .input-section {
+            background-color: #fffaf0;
+            border: 1px solid #feebc8;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+        .input-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #dd6b20;
+            margin-bottom: 12px;
+        }
+        .input-group {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        .input-group label {
+            font-weight: 600;
+            margin-right: 15px;
+            width: 140px;
+            color: #4a5568;
+            font-size: 14px;
+        }
+        .input-group input[type="text"] {
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            flex-grow: 1;
+            transition: border-color 0.2s;
+        }
+        .input-group input[type="text"]:focus {
+            border-color: #3182ce;
+            outline: none;
+        }
+        .textarea-group {
+            margin-top: 15px;
+        }
+        .textarea-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #6b46c1;
+            font-size: 14px;
+        }
+        .textarea-group textarea {
+            width: 100%;
+            padding: 12px;
+            font-size: 14.5px;
+            border: 1px solid #cbd5e0;
+            border-radius: 4px;
+            resize: vertical;
+            min-height: 80px;
+            box-sizing: border-box;
+            background-color: #faf5ff;
+            border-color: #d6bcfa;
+            line-height: 1.6;
+        }
+        .submit-container {
+            text-align: center;
+            margin: 50px 0;
+        }
+        .btn-submit {
+            background-color: #3182ce;
+            color: white;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(49, 130, 206, 0.3);
+            transition: background 0.2s;
+        }
+        .btn-submit:hover {
+            background-color: #2b6cb0;
+        }
+        .result-panel {
+            display: none;
+            background: #f0fff4;
+            border: 2px solid #38a169;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 4px 10px rgba(56, 161, 105, 0.1);
+        }
+        .result-score {
+            font-size: 24px;
+            font-weight: bold;
+            color: #276749;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .result-notice {
+            text-align: center;
+            color: #4a5568;
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+        .feedback-area {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #cbd5e0;
+        }
+        .correct-badge {
+            color: #38a169;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .incorrect-badge {
+            color: #e53e3e;
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        .answer-box {
+            background-color: #fffaf0;
+            border-left: 4px solid #dd6b20;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 0 4px 4px 0;
+            font-size: 14px;
+        }
+        .answer-title {
+            font-weight: bold;
+            color: #dd6b20;
+            margin-bottom: 10px;
+        }
+        .answer-text {
+            color: #2d3748;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>2027학년도 중등학교교사 임용후보자 선정경쟁시험 상업 전공 예상 문제지 CBT</h1>
+    <p>단답형(기입형) 문항은 자동 채점되며, 서술형 문항은 제출 후 상세 모범 답안이 제공됩니다.</p>
+</header>
+
+<div class="container">
+    <!-- ========================================== -->
+    <!-- 전공 A -->
+    <!-- ========================================== -->
+    <div class="section-title">전공 A 총 40점 (2점 문항 4개, 4점 문항 8개)</div>
+
+    <!-- A-1 -->
+    <div class="question-card" id="card-a1">
+        <div class="question-header">
+            <span class="question-number">문항 1</span>
+            <span class="question-point">2점</span>
+        </div>
+        <div class="question-body">
+            다음은 2022 개정 교육과정에 따른 경영·금융 전문 교과 교육과정의 일부이다. &lt;작성 방법&gt;에 따라 괄호 안의에 해당하는 학과명과 과목명을 순서대로 쓰시오.
+            <div class="box-content">
+                (가) 과목 편성 체계 중 인력 양성 유형이 '증권 중개인', '보험 설계사'인 기준 학과는 <b>[  ㉠  ]</b>이며, 전공 실무 과목에는 창구 사무, 무역 금융 업무 등이 있다.<br>
+                (나) 마케팅과 기준 학과의 전공 일반 과목인 '<b>[  ㉡  ]</b>'은 급변하는 디지털 마케팅 패러다임의 변화를 이해하고 소비자의 욕구를 파악하여 효과적인 마케팅 전략을 수립하는 직무 수행 능력을 함양할 수 있는 과목이다.
+            </div>
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 정답 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 학과명:</label>
+                <input type="text" id="ans-a1-1" placeholder="정답 입력">
+            </div>
+            <div class="input-group">
+                <label>㉡ 과목명:</label>
+                <input type="text" id="ans-a1-2" placeholder="정답 입력">
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-a1"></div>
+    </div>
+
+    <!-- A-2 -->
+    <div class="question-card" id="card-a2">
+        <div class="question-header">
+            <span class="question-number">문항 2</span>
+            <span class="question-point">2점</span>
+        </div>
+        <div class="question-body">
+            다음은 해상보험과 관련된 규정이다. &lt;작성 방법&gt;에 따라 괄호 안의에 해당하는 보험 용어를 순서대로 쓰시오.
+            <div class="box-content">
+                (가) 영국 해상보험법 제17조에서 "해상보험계약은 <b>[  ㉠  ]</b>에 기초한 계약"으로 규정하고 있다. 보험계약자 또는 피보험자는 보험계약을 체결할 때 보험자에게 보험목적물에 대한 중요한 사항을 고지해야 한다.<br>
+                (나) 우리나라 상법 제701조의2에서는 <b>[  ㉡  ]</b>을/를 "선박이 정당한 사유없이 보험계약에서 정하여진 항로를 이탈한 경우에는 보험자는 그때부터 책임을 지지 아니한다."라고 규정하고 있다.
+            </div>
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 정답 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 보험 용어:</label>
+                <input type="text" id="ans-a2-1" placeholder="정답 입력">
+            </div>
+            <div class="input-group">
+                <label>㉡ 보험 용어:</label>
+                <input type="text" id="ans-a2-2" placeholder="정답 입력">
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-a2"></div>
+    </div>
+
+    <!-- A-3 -->
+    <div class="question-card" id="card-a3">
+        <div class="question-header">
+            <span class="question-number">문항 3</span>
+            <span class="question-point">2점</span>
+        </div>
+        <div class="question-body">
+            다음은 재무제표 분석 기법 중 비율분석에 관한 내용이다. &lt;작성 방법&gt;에 따라 서술하시오.
+            <div class="box-content">
+                재무비율은 성장성 비율, <b>[  ㉠  ]</b> 비율, 안정성(유동성) 비율, 수익성 비율, 시장가치 비율 등으로 구분할 수 있다.<br>
+                <b>[  ㉠  ]</b> 비율은 영업활동에 투입된 자산의 활용 정도를 측정하는 비율로써, &lt;재무비율 예시&gt;에서 재고자산회전율이 이에 해당한다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 괄호 안의 ㉠에 해당하는 용어를 쓰고, 안정성 지표 중 하나인 유동비율의 계산식을 쓸 것.
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 단답형 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 비율 용어:</label>
+                <input type="text" id="ans-a3-1" placeholder="정답 입력">
+            </div>
+            <div class="textarea-group">
+                <label>■ 서술형 작성란 (제출 후 모범답안 확인):</label>
+                <textarea id="ans-a3-desc" placeholder="유동비율의 계산식을 서술식으로 입력하세요."></textarea>
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-a3"></div>
+    </div>
+
+    <!-- A-4 -->
+    <div class="question-card" id="card-a4">
+        <div class="question-header">
+            <span class="question-number">문항 4</span>
+            <span class="question-point">2점</span>
+        </div>
+        <div class="question-body">
+            다음은 한국채택국제회계기준(K-IFRS)의 질적 특성에 대하여 교사와 학생이 나눈 대화이다. 괄호 안의에 해당하는 용어를 순서대로 쓰시오.
+            <div class="box-content">
+                <b>교사:</b> 근본적 질적 특성에 대해 설명해 볼까요?<br>
+                <b>학생A:</b> 근본적 질적 특성에는 <b>[  ㉠  ]</b>와/과 표현충실성이 있습니다.<br>
+                <b>교사:</b> 네, 그럼 보강적 질적 특성에는 어떤 것들이 있나요?<br>
+                <b>학생B:</b> 보강적 질적 특성에는 <b>[  ㉡  ]</b>, 검증가능성, 적시성, 이해가능성이 있습니다. 이 중 <b>[  ㉡  ]</b>은/는 이용자들이 항목 간의 유사점과 차이점을 식별하고 이해할 수 있게 하는 특성입니다.
+            </div>
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 정답 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 용어:</label>
+                <input type="text" id="ans-a4-1" placeholder="정답 입력">
+            </div>
+            <div class="input-group">
+                <label>㉡ 용어:</label>
+                <input type="text" id="ans-a4-2" placeholder="정답 입력">
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-a4"></div>
+    </div>
+
+    <!-- A-5 -->
+    <div class="question-card" id="card-a5">
+        <div class="question-header">
+            <span class="question-number">문항 5</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 2022 개정 초·중등학교 교육과정 총론에 근거한 특성화 고등학교 교직원 협의회 내용의 일부이다. &lt;작성 방법&gt;에 따라 순서대로 서술하시오.
+            <div class="box-content">
+                <b>교무부장:</b> 2025학년도 입학생이 3년간 이수해야 하는 총 이수 학점 합계는 192학점이며, 필수 이수 학점 합계는 162학점입니다. 이 중 전문 교과 필수 이수 학점은 <b>[  ㉠  ]</b>학점입니다.<br>
+                <b>교사A:</b> 총 이수 학점 합계와 필수 이수 학점 합계가 다른 이유는 무엇인가요?<br>
+                <b>교무부장:</b> 그 이유는 <u>㉡ 학교가 학생의 적성과 진로를 고려하여 자율적으로 편성할 수 있기 때문</u>입니다. 특성화 고등학교의 경우 총 이수 학점 중 30학점은 학생의 적성과 진로를 고려하여 편성할 수 있습니다. 전문 공통 과목에는 <u>㉢ 세 과목</u>이 있습니다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 괄호 안의 ㉠에 해당하는 학점을 쓰고, ㉡에 해당하는 이유를 서술할 것. 밑줄 친 ㉢에 해당하는 과목 3가지 중 2가지 과목명을 쓸 것.
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 단답형 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 전문교과 필수학점:</label>
+                <input type="text" id="ans-a5-1" placeholder="숫자만 입력">
+            </div>
+            <div class="textarea-group">
+                <label>■ 서술형 작성란 (㉡의 이유 및 ㉢의 전문공통과목 2가지 기술):</label>
+                <textarea id="ans-a5-desc" placeholder="내용을 서술하세요."></textarea>
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-a5"></div>
+    </div>
+
+    <!-- A-6 -->
+    <div class="question-card" id="card-a6">
+        <div class="question-header">
+            <span class="question-number">문항 6</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 '회계 실무' 온라인 클래스룸에 제시된 퀴즈와 관련된 내용이다. &lt;작성 방법&gt;에 따라 서술하시오.
+            <div class="box-content">
+                <b>&lt;퀴즈&gt; 다음 중 회계상 거래에 해당하는 항목에 모두 V하시오.</b><br>
+                ① 현금을 분실하다.<br>
+                ② 상품이 운송 도중 파손되다.<br>
+                ③ 직원의 채용 계약을 체결하다.<br>
+                ④ 수해로 건물의 일부가 파손되다.<br>
+                ⑤ 자본금을 현금으로 추가 출자하다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 위 퀴즈의 ①~⑤ 중 회계상 거래가 아닌 번호 1가지를 쓰고, 그 이유를 서술할 것.
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 단답형 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>거래가 아닌 번호:</label>
+                <input type="text" id="ans-a6-1" placeholder="숫자 또는 기호 입력">
+            </div>
+            <div class="textarea-group">
+                <label>■ 서술형 작성란 (이유 서술):</label>
+                <textarea id="ans-a6-desc" placeholder="회계상 거래가 아닌 이유를 서술하세요."></textarea>
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-a6"></div>
+    </div>
+
+    <!-- A-7 -->
+    <div class="question-card" id="card-a7">
+        <div class="question-header">
+            <span class="question-number">문항 7</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 ○○상업고등학교 '상업 경제' 과목의 수업 계획이다. &lt;작성 방법&gt;에 따라 순서대로 서술하시오.
+            <div class="box-content">
+                <b>교수 학습 모형:</b> 성취 과제 분담 모형(STAD)<br>
+                - 2단계: <u>㉠ 학습 능력 수준에 따라 유사한 능력을 지닌 학생 4~5명 정도로 소집단을 구성한다.</u><br>
+                - 4단계: 협동 학습 후, <u>㉡ 소집단 리더가 퀴즈를 출제하여 구성원에 대한 평가를 실시한다.</u> 평가 결과를 바탕으로 개인별 <b>[  ㉢  ]</b>을/를 계산한다.<br>
+                - 5단계: 소집단 점수를 근거로 우수팀을 선정하여 <b>[  ㉣  ]</b>을/를 한다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 밑줄 친 ㉠과 ㉡에서 잘못된 부분을 각각 찾아 바르게 고쳐 서술하고, 괄호 안의 ㉢과 ㉣에 해당하는 용어를 순서대로 쓸 것.
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 단답형 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉢ 평가 계산지표:</label>
+                <input type="text" id="ans-a7-1" placeholder="정답 입력">
+            </div>
+            <div class="input-group">
+                <label>㉣ 보상 유형:</label>
+                <input type="text" id="ans-a7-2" placeholder="정답 입력">
+            </div>
+            <div class="textarea-group">
+                <label>■ 서술형 작성란 (㉠, ㉡의 틀린 부분과 수정 방안 서술):</label>
+                <textarea id="ans-a7-desc" placeholder="수정 사항을 서술하세요."></textarea>
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-a7"></div>
+    </div>
+
+    <!-- A-8 -->
+    <div class="question-card" id="card-a8">
+        <div class="question-header">
+            <span class="question-number">문항 8</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 마케팅 전략 기법 중 사업 포트폴리오 분석(BCG 매트릭스)에 관한 설명이다. &lt;작성 방법&gt;에 따라 서술하시오.
+            <div class="box-content">
+                BCG 매트릭스는 기업의 시장 전략 수립을 위해 개발된 분석법으로, 각 사업부의 투자, 유지, 철수 전략을 수립하는 데 활용된다. 상대적 시장 점유율과 자사 사업부가 속한 시장의 매력도 지표인 <b>[  ㉠  ]</b>을/를 기준으로 각 사업부를 자금 젖소, 개, 별, <b>[  ㉡  ]</b>의 네 가지 유형으로 분류한다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 괄호 안의 ㉠, ㉡에 해당하는 용어를 쓰고, 자금 젖소 유형과 개 유형에 속한 각 사업부에 적합한 전략을 각각 순서대로 서술할 것.
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 단답형 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 매력도 지표:</label>
+                <input type="text" id="ans-a8-1" placeholder="정답 입력">
+            </div>
+            <div class="input-group">
+                <label>㉡ 나머지 유형:</label>
+                <input type="text" id="ans-a8-2" placeholder="정답 입력">
+            </div>
+            <div class="textarea-group">
+                <label>■ 서술형 작성란 (자금 젖소 및 개 유형의 적합 전략 서술):</label>
+                <textarea id="ans-a8-desc" placeholder="각각의 전략을 서술하세요."></textarea>
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-a8"></div>
+    </div>
+
+    <!-- A-9 -->
+    <div class="question-card" id="card-a9">
+        <div class="question-header">
+            <span class="question-number">문항 9</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 미시경제학의 자연독점기업 규제 정책에 관한 설명이다. &lt;작성 방법&gt;에 따라 서술하시오.
+            <div class="box-content">
+                첫째, 정부가 자연독점기업이 생산하는 재화 및 서비스의 가격을 <b>[  ㉠  ]</b>비용으로 통제할 수 있다. 이렇게 하면 자연독점기업의 이윤은 영(0)이 되지만 경쟁적 시장과 비교해서 여전히 가격은 높고 생산량이 적다.<br>
+                둘째, 정부가 자연독점기업이 생산하는 재화 및 서비스의 가격을 <b>[  ㉡  ]</b>비용으로 통제하는 것이 가능하다. 이때는 자연독점기업의 가격, 생산량이 경쟁적 시장에서의 가격, 생산량과 같아진다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 괄호 안의 ㉠과 ㉡에 공통으로 해당하는 경제학 용어를 각각 쓸 것.
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 정답 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 비용 종류:</label>
+                <input type="text" id="ans-a9-1" placeholder="정답 입력">
+            </div>
+            <div class="input-group">
+                <label>㉡ 비용 종류:</label>
+                <input type="text" id="ans-a9-2" placeholder="정답 입력">
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-a9"></div>
+    </div>
+
+    <!-- A-10 -->
+    <div class="question-card" id="card-a10">
+        <div class="question-header">
+            <span class="question-number">문항 10</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 회계기간이 1월 1일부터 12월 31일까지인 (주)○○의 유형자산에 관한 자료이다. &lt;작성 방법&gt;에 따라 서술하시오.
+            <div class="box-content">
+                (주)○○은 2021년 7월 1일 기계장치를 현금 ₩1,000에 취득(내용연수 4년, 잔존가치 ₩0, 연수합계법으로 감가상각, 원가모형 적용)하여 즉시 사용을 시작하였다. (주)○○은 2023년 말에 기계장치에 내재된 미래경제적 효익의 예상되는 소비 형태가 유의적으로 달라짐에 따라 감가상각방법을 정액법으로 변경하였다. 이러한 감가상각방법의 변경은 회계 <b>[  ㉠  ]</b>의 변경으로 회계처리하였다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 한국채택국제회계기준을 적용하여, (주)○○이 2022년도에 인식할 감가상각비의 금액을 계산 과정과 함께 서술하고, 괄호 안의 ㉠에 해당하는 용어를 쓸 것.
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 단답형 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 변경 유형:</label>
+                <input type="text" id="ans-a10-1" placeholder="정답 입력">
+            </div>
+            <div class="textarea-group">
+                <label>■ 서술형 작성란 (2022년 감가상각비 계산 과정 및 금액 서술):</label>
+                <textarea id="ans-a10-desc" placeholder="계산 과정과 금액을 작성하세요."></textarea>
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-a10"></div>
+    </div>
+
+    <!-- A-11 -->
+    <div class="question-card" id="card-a11">
+        <div class="question-header">
+            <span class="question-number">문항 11</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 일반과세자인 (주)○○의 ERP 시스템에 입력된 2023년 1기 부가가치세 자료이다. &lt;작성 방법&gt;에 따라 서술하시오.
+            <div class="box-content">
+                (가) 매출 유형 중 직수출건(C제품, 공급가액 ₩1,000,000)은 미국의 (주)△△와 신용장(L/C)방식에 의한 수출계약을 2023년 1월 10일에 체결하고, C제품을 2023년 2월 10일에 선적한 내용이다.<br>
+                (나) 매입 유형 중 매입불공제 내역은 거래처 접대용으로 구입한 선물세트(공급가액 ₩500,000)이다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> (가)에서 제시된 수출분의 부가가치세법상 공급시기가 언제인지 일자를 쓰고, (나)에서 제시된 매입불공제분의 회계처리를 제시할 것.
+        </div>
+        <div class="input-section">
+            <div class="textarea-group">
+                <label>■ 서술형 작성란 (수출의 부가가치세법상 공급시기 일자 및 매입불공제분 분개 입력):</label>
+                <textarea id="ans-a11-desc" placeholder="공급시기 일자와 차변/대변 회계처리를 명확히 구분하여 작성하세요."></textarea>
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-a11"></div>
+    </div>
+
+    <!-- A-12 -->
+    <div class="question-card" id="card-a12">
+        <div class="question-header">
+            <span class="question-number">문항 12</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 전사적 자원관리(ERP) 시스템 발달 과정과 구축 단계에 대한 내용이다. &lt;작성 방법&gt;에 따라 순서대로 서술하시오.
+            <div class="box-content">
+                전사적 자원관리는 1970년대 재고 문제를 해결하기 위해 <b>[  ㉠  ]</b>이/가 사용된 이후, 1980년대 제조 자원 계획, 1990년대 전사적 자원관리로 발전하였다.<br>
+                시스템 구축 단계 중 문제점을 해결할 수 있는 새로운 업무 프로세스를 수립하여 미래에 구현하고자 하는 <b>[  ㉡  ]</b> 프로세스를 도출하는 단계와, 필요한 모듈을 조합하여 테스트하는 모듈 조합화(Configuration) 단계가 있다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 괄호 안의 ㉠, ㉡에 해당하는 용어를 쓰고, ERP 시스템 구축 4단계(분석, 설계, 구축, 구현) 중 모듈 조합화가 이루어지는 단계를 쓸 것.
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 정답 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 1970년대 시스템:</label>
+                <input type="text" id="ans-a12-1" placeholder="정답 입력">
+            </div>
+            <div class="input-group">
+                <label>㉡ 미래 프로세스:</label>
+                <input type="text" id="ans-a12-2" placeholder="정답 입력">
+            </div>
+            <div class="input-group">
+                <label>모듈 조합화 단계:</label>
+                <input type="text" id="ans-a12-3" placeholder="4대 구축 단계 중 하나 선택 입력">
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-a12"></div>
+    </div>
+
+
+    <!-- ========================================== -->
+    <!-- 전공 B -->
+    <!-- ========================================== -->
+    <div class="section-title">전공 B 총 40점 (2점 문항 2개, 4점 문항 9개)</div>
+
+    <!-- B-1 -->
+    <div class="question-card" id="card-b1">
+        <div class="question-header">
+            <span class="question-number">문항 1</span>
+            <span class="question-point">2점</span>
+        </div>
+        <div class="question-body">
+            다음은 상업고등학교 수석 교사와 신규 교사의 대화이다. &lt;작성 방법&gt;에 따라 괄호 안의에 해당하는 학과명과 과목명을 순서대로 쓰시오.
+            <div class="box-content">
+                <b>수석 교사:</b> 2022 개정 교육과정을 기반으로, 우리 학교는 기준 학과 <b>[  ㉠  ]</b>에 회계 원리, 기업 자원 통합 관리, 세무 일반을 전공 일반 과목으로 편성하고, 예산·자금, 회계 실무, 세무 실무를 전공 실무 과목으로 운영합니다.<br>
+                <b>신규 교사:</b> 경영 사무과에는 <b>[  ㉡  ]</b> 과목이 전공 실무 과목으로 편성되어 있네요. 사용자와 근로자 간의 협력적 노사 관계 구축을 위해 노사 갈등을 예방하고, 관계를 유지·개선할 수 있는 직무 수행 능력을 학습하는 과목이지요.
+            </div>
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 정답 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 기준 학과명:</label>
+                <input type="text" id="ans-b1-1" placeholder="정답 입력">
+            </div>
+            <div class="input-group">
+                <label>㉡ 전공실무 과목명:</label>
+                <input type="text" id="ans-b1-2" placeholder="정답 입력">
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-b1"></div>
+    </div>
+
+    <!-- B-2 -->
+    <div class="question-card" id="card-b2">
+        <div class="question-header">
+            <span class="question-number">문항 2</span>
+            <span class="question-point">2점</span>
+        </div>
+        <div class="question-body">
+            다음은 '마케팅과 광고' 과목에서 학생이 정리한 학습 노트이다. 괄호 안의에 해당하는 용어를 순서대로 쓰시오.
+            <div class="box-content">
+                <b>&lt; [  ㉠  ] 분석 &gt;</b><br>
+                기업이 내부 및 외부 환경 요인 분석을 통해 자사의 마케팅 전략을 효과적으로 수립하기 위해 사용함. 이를 통해 선점 전략, 역량 강화 전략, 시장 침투 전략, <b>[  ㉡  ]</b> 전략 등을 도출할 수 있음.
+            </div>
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 정답 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 분석 기법:</label>
+                <input type="text" id="ans-b2-1" placeholder="정답 입력">
+            </div>
+            <div class="input-group">
+                <label>㉡ 도출 전략:</label>
+                <input type="text" id="ans-b2-2" placeholder="정답 입력">
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-b2"></div>
+    </div>
+
+    <!-- B-3 -->
+    <div class="question-card" id="card-b3">
+        <div class="question-header">
+            <span class="question-number">문항 3</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 2022 개정 교육과정 총론에 근거한 상업고등학교 교직원 협의회 내용이다. &lt;작성 방법&gt;에 따라 순서대로 서술하시오.
+            <div class="box-content">
+                창의적 체험활동 영역은 기존 봉사 활동이 동아리 활동 영역에 편성되면서 동아리 활동, <b>[  ㉠  ]</b>으로 변경되었습니다.<br>
+                또한 보통 교과의 공통 과목은 한국사1, 2를 제외하면 기본 학점은 4학점이지만, <b>[  ㉡  ]</b> 할 수 있습니다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 괄호 안의 ㉠에 해당하는 창의적 체험활동 영역 2가지를 쓰고, 괄호 안의 ㉡에 해당하는 내용을 서술할 것.
+        </div>
+        <div class="input-section">
+            <div class="textarea-group">
+                <label>■ 서술형 작성란 (㉠의 영역 2가지 및 ㉡의 학점 조정 내용 서술):</label>
+                <textarea id="ans-b3-desc" placeholder="내용을 서술하세요."></textarea>
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-b3"></div>
+    </div>
+
+    <!-- B-4 -->
+    <div class="question-card" id="card-b4">
+        <div class="question-header">
+            <span class="question-number">문항 4</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 교육과정 및 교과 평가 방향에 관한 교사들의 대화이다. &lt;작성 방법&gt;에 따라 서술하시오.
+            <div class="box-content">
+                <b>[  ㉠  ]</b> 평가는 지필평가와는 다르게 학생이 스스로 지식이나 기능을 나타낼 수 있도록 산출물을 만들거나 행동으로 표현하게 하여 과제를 해결하는 과정 및 결과를 직접 관찰하고 평가하는 방식입니다.<br>
+                <b>[  ㉡  ]</b> 학습법을 통해 학생 스스로 과제를 기획하고, 협력적인 조사 탐구로 문제를 해결하는 과정에서 배움이 일어나게 할 수 있습니다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 괄호 안의 ㉠과 ㉡에 공통으로 해당하는 평가 용어와 학습 방법 용어를 각각 쓸 것.
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 정답 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 평가 종류:</label>
+                <input type="text" id="ans-b4-1" placeholder="정답 입력">
+            </div>
+            <div class="input-group">
+                <label>㉡ 학습법 종류:</label>
+                <input type="text" id="ans-b4-2" placeholder="정답 입력">
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-b4"></div>
+    </div>
+
+    <!-- B-5 -->
+    <div class="question-card" id="card-b5">
+        <div class="question-header">
+            <span class="question-number">문항 5</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 예금자 보호 제도와 금융 상품에 관한 내용이다. &lt;작성 방법&gt;에 따라 서술하시오.
+            <div class="box-content">
+                예금자 보호 제도는 금융 회사가 파산 등으로 예금을 지급하지 못하게 될 경우, 예금보험공사가 예금자에게 대신 예금을 지급해 주는 제도이다.<br>
+                <b>[A씨의 금융 상품 보유 현황]</b><br>
+                ○○신협 정기예금 3백만 원, 우체국 보통예금 1백만 원, 시중은행 정기예금 2백만 원, 시중은행 당좌예금 1천만 원, (주)△△전자 보통주 주식 5백만 원, 3년 만기 국공채 4백만 원.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 위 현황 중 유가증권에 해당하는 금융 상품의 총금액을 쓰고, 당좌예금과 같은 요구불예금에 대한 개념을 서술할 것. 또한 예금보험공사에 의해 보호받을 수 있는 시중은행 금융 상품의 총금액을 쓸 것.
+        </div>
+        <div class="input-section">
+            <div class="textarea-group">
+                <label>■ 서술형 작성란 (유가증권 금액, 요구불예금 개념, 시중은행 보호 금액 각각 기술):</label>
+                <textarea id="ans-b5-desc" placeholder="내용을 서술하세요."></textarea>
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-b5"></div>
+    </div>
+
+    <!-- B-6 -->
+    <div class="question-card" id="card-b6">
+        <div class="question-header">
+            <span class="question-number">문항 6</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 제조·판매 회사인 (주)○○의 CVP 분석 관련 자료이다. &lt;작성 방법&gt;에 따라 서술하시오.
+            <div class="box-content">
+                (주)○○의 당기 총매출은 100,000,000원, 총변동원가는 80,000,000원, 총고정원가는 10,000,000원, 영업이익은 10,000,000원이며 판매량은 10,000개이다.<br>
+                원가-조업도-이익(CVP) 분석 그래프에서 총매출선과 총원가선이 교차하는 판매량 수준을 <b>[  ㉠  ]</b>(이)라고 한다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 괄호 안의 ㉠에 해당하는 용어를 쓰고, (주)○○이 차기 목표 영업이익으로 30,000,000원을 달성하기 위해 판매해야 할 수량(개)을 계산 과정과 함께 서술할 것.
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 단답형 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 교차점 용어:</label>
+                <input type="text" id="ans-b6-1" placeholder="정답 입력">
+            </div>
+            <div class="textarea-group">
+                <label>■ 서술형 작성란 (목표이익 달성을 위한 수량 계산과정 및 정답 서술):</label>
+                <textarea id="ans-b6-desc" placeholder="계산 과정과 수량을 서술하세요."></textarea>
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-b6"></div>
+    </div>
+
+    <!-- B-7 -->
+    <div class="question-card" id="card-b7">
+        <div class="question-header">
+            <span class="question-number">문항 7</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 A은행의 재무상태표 및 자본 구조에 관한 내용이다. &lt;작성 방법&gt;에 따라 서술하시오.
+            <div class="box-content">
+                A은행은 지급준비금 100원, 대출 350원, 지분증권 50원을 자산으로 보유하고 있다. 자금은 예금 400원, 차입 50원, 자기자본 50원으로 조달하였다.<br>
+                은행의 자산을 자기자본으로 나눈 수치를 레버리지 비율이라고 부르며, A은행의 현재 레버리지 비율은 <b>[  ㉠  ]</b>이다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 괄호 안의 ㉠에 해당하는 수치를 계산 과정을 포함하여 서술하고, 만약 지분증권이 평가를 통해 그 가치가 50원에서 100원으로 증가하여 자산의 합이 550원이 될 경우의 새로운 레버리지 비율을 쓸 것.
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 단답형 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 현재 레버리지 배수:</label>
+                <input type="text" id="ans-b7-1" placeholder="숫자만 입력">
+            </div>
+            <div class="textarea-group">
+                <label>■ 서술형 작성란 (현재 레버리지 계산식 및 지분증권 가치 상승 시 새로운 레버리지 비율 기술):</label>
+                <textarea id="ans-b7-desc" placeholder="내용을 서술하세요."></textarea>
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-b7"></div>
+    </div>
+
+    <!-- B-8 -->
+    <div class="question-card" id="card-b8">
+        <div class="question-header">
+            <span class="question-number">문항 8</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 (주)C의 제품보증 관련 충당부채 인식 사례이다. &lt;작성 방법&gt;에 따라 서술하시오.
+            <div class="box-content">
+                2024년 초 영업을 개시한 C는 3년간 제품보증을 해 주는 조건으로 개당 ₩100에 제품 1,000개를 현금으로 판매하였다. 동종업계 경험상 제품보증 기간 내에 판매수량 대비 5%의 제품보증 요청이 있고, 보증비용은 개당 ₩10이 발생할 것으로 추정된다. C는 2024년 중 제품 20개에 대해 보증을 이행하였다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 한국채택국제회계기준을 적용하여, C사가 2024년 말 재무상태표에 보고할 제품보증충당부채 금액을 계산 과정과 함께 서술할 것.
+        </div>
+        <div class="input-section">
+            <div class="textarea-group">
+                <label>■ 서술형 작성란 (제품보증충당부채 금액 및 상세 산출 과정):</label>
+                <textarea id="ans-b8-desc" placeholder="계산 과정과 기말 부채 금액을 서술하세요."></textarea>
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-b8"></div>
+    </div>
+
+    <!-- B-9 -->
+    <div class="question-card" id="card-b9">
+        <div class="question-header">
+            <span class="question-number">문항 9</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 인코텀즈 2020(Incoterms 2020) 규정에 관한 설명이다. &lt;작성 방법&gt;에 따라 서술하시오.
+            <div class="box-content">
+                <b>[  ㉠  ]</b> 규칙은 물품이 지정목적지에서 도착 운송 수단에 실린 채 양하 준비된 상태로 매수인의 처분에 놓이는 때에 매도인의 물품 인도 의무가 완료되는 규칙이다. 매도인은 수출통관뿐만 아니라 수입통관까지도 이행하여야 한다.<br>
+                한편, 운임·보험료포함인도(CIF) 조건에서 물품의 멸실 또는 훼손 위험은 물품이 본선에 적재된 때 이전한다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 괄호 안의 ㉠에 해당하는 인코텀즈 2020 규칙을 영문 약자로 쓰고, CIF 조건과 CIP 조건에서 매도인이 보험계약 체결 시 부보해야 하는 담보조건(협회적하약관 기준)의 차이점을 서술할 것.
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 단답형 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 규칙 영문약자:</label>
+                <input type="text" id="ans-b9-1" placeholder="영문 대문자 입력">
+            </div>
+            <div class="textarea-group">
+                <label>■ 서술형 작성란 (CIF 조건과 CIP 조건의 보험 담보조건 차이점 서술):</label>
+                <textarea id="ans-b9-desc" placeholder="차이점을 서술하세요."></textarea>
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-b9"></div>
+    </div>
+
+    <!-- B-10 -->
+    <div class="question-card" id="card-b10">
+        <div class="question-header">
+            <span class="question-number">문항 10</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 신용장(L/C)과 UCP 600 규정에 관한 자료이다. &lt;작성 방법&gt;에 따라 서술하시오.
+            <div class="box-content">
+                <b>신용장(L/C) 상 조건:</b> 43P Partial Shipment Not Allowed, 43T Transhipment: Not Allowed.<br>
+                <b>UCP 600 제23조 c항</b><br>
+                i호: 항공운송서류는 전 운송이 단일 및 동일한 항공운송서류에 의해 포괄된다면, 물품이 환적될 것이거나 환적될 수 있다고 표시할 수 있다.<br>
+                ii호: 신용장이 환적을 금지하고 있더라도, 환적이 발생할 것이거나 발생할 수 있다고 표시된 항공운송서류는 수리 가능하다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 제시된 신용장 조건 하에서 항공운송을 이용할 경우 운송 화물의 환적 가능 여부와 개설은행의 수리 가능 여부를 UCP 600 규정에 근거하여 각각 제시하고, 그 이유를 서술할 것.
+        </div>
+        <div class="input-section">
+            <div class="textarea-group">
+                <label>■ 서술형 작성란 (환적 가능 여부, 수리 가능 여부, UCP600 규정 근거 원인 제시):</label>
+                <textarea id="ans-b10-desc" placeholder="내용을 서술하세요."></textarea>
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-b10"></div>
+    </div>
+
+    <!-- B-11 -->
+    <div class="question-card" id="card-b11">
+        <div class="question-header">
+            <span class="question-number">문항 11</span>
+            <span class="question-point">4점</span>
+        </div>
+        <div class="question-body">
+            다음은 해상운송 선박의 크기 측정 및 해운기업의 법인세 과세 기준에 대한 설명이다. &lt;작성 방법&gt;에 따라 서술하시오.
+            <div class="box-content">
+                선박의 크기를 용적 단위로 표시할 때, 선박의 내부 전체 공간을 톤수로 나타낸 것을 <b>[  ㉠  ]</b>이라 하고, 화물칸이나 여객실 등 실제로 수익 창출이 가능한 운송 공간의 크기를 <b>[  ㉡  ]</b>이라 한다.<br>
+                해운법상 외항운송사업 요건을 갖춘 기업은 '개별선박표준이익(톤수 × 톤당 1운항일 이익 × 운항일수 × 사용률)'을 기준으로 법인세 과세표준을 산정할 수 있다.
+            </div>
+            <b>&lt;작성 방법&gt;</b> 괄호 안의 ㉠과 ㉡에 해당하는 선박 톤수 용어를 각각 쓰고, ㉠ 8,000톤, ㉡ 15,600톤인 컨테이너선의 개별선박표준이익을 구한 뒤 법인세율이 10%일 때 납부해야 할 법인세 산출세액을 계산 과정을 포함하여 서술할 것. (단, 톤당 1운항일 이익은 10원, 운항일수 100일, 사용률 100%로 가정함)
+        </div>
+        <div class="input-section">
+            <div class="input-title">■ 단답형 입력 (자동채점)</div>
+            <div class="input-group">
+                <label>㉠ 톤수 용어:</label>
+                <input type="text" id="ans-b11-1" placeholder="정답 입력">
+            </div>
+            <div class="input-group">
+                <label>㉡ 톤수 용어:</label>
+                <input type="text" id="ans-b11-2" placeholder="정답 입력">
+            </div>
+            <div class="textarea-group">
+                <label>■ 서술형 작성란 (개별선박표준이익 및 법인세 산출세액 산출근거 기술):</label>
+                <textarea id="ans-b11-desc" placeholder="계산 과정과 최종 세액을 서술하세요."></textarea>
+            </div>
+        </div>
+        <div class="feedback-area" id="fb-b11"></div>
+    </div>
+
+
+    <!-- 제출 버튼 및 채점판 -->
+    <div class="submit-container">
+        <button class="btn-submit" onclick="gradeCBT()">제출 및 채점하기</button>
+    </div>
+
+    <div class="result-panel" id="result-box">
+        <div class="result-score" id="score-txt"></div>
+        <p class="result-notice">※ 단답형 문항만을 대상으로 집계된 정답률입니다. 주관식 서술형 문항은 아래 문항별 모범 답안 박스를 참조하여 자가 채점을 진행해 주시기 바랍니다.</p>
+    </div>
+
+</div>
+
+<script>
+    // 각 문항의 정답 매핑 데이터베이스
+    const answerKey = {
+        'a1': {
+            inputs: ['ans-a1-1', 'ans-a1-2'],
+            correct: [
+                ['금융·보험과', '금융보험과'],
+                ['마케팅과 광고', '마케팅과광고']
+            ],
+            model: "【㉠ 금융·보험과 / ㉡ 마케팅과 광고】<br>- 2022 개정 교육과정 전문교과 과목 편성 체계 기준 정답입니다."
+        },
+        'a2': {
+            inputs: ['ans-a2-1', 'ans-a2-2'],
+            correct: [
+                ['최대선위', '최대선의', '최대선위의 원칙'],
+                ['이로', '항로이탈']
+            ],
+            model: "【㉠ 최대선위 (최대선의) / ㉡ 이로】<br>- 영국 해상보험법(MIA) 제17조 및 국내 상법 제701조의2 규정 내용입니다."
+        },
+        'a3': {
+            inputs: ['ans-a3-1'],
+            correct: [
+                ['활동성', '활동성비율']
+            ],
+            model: "【단답형 ㉠ 활동성】<br>【서술형 모범답안】 유동비율 = (유동자산 / 유동부채) × 100"
+        },
+        'a4': {
+            inputs: ['ans-a4-1', 'ans-a4-2'],
+            correct: [
+                ['목적적합성'],
+                ['비교가능성']
+            ],
+            model: "【㉠ 목적적합성 / ㉡ 비교가능성】<br>- K-IFRS 재무보고를 위한 개념체계상 근본적 질적 특성 및 보강적 질적 특성에 해당합니다."
+        },
+        'a5': {
+            inputs: ['ans-a5-1'],
+            correct: [
+                ['86', '86학점']
+            ],
+            model: "【단답형 ㉠ 86】<br>【서술형 모범답안】<br>- ㉡의 이유: 학교가 학생의 적성과 진로를 고려하여 30학점 범위 내에서 자율적으로 편성할 수 있기 때문이다.<br>- ㉢ 전문 공통 과목(3개 중 2개 필수): '성공적인 직업 생활', '노동 인권과 산업 안전 보건', '디지털과 직업 생활'"
+        },
+        'a6': {
+            inputs: ['ans-a6-1'],
+            correct: [
+                ['3', '③', '3번']
+            ],
+            model: "【단답형 정답: ③】<br>【서술형 모범답안】<br>- 이유: 직원의 채용 계약 체결은 기업의 자산, 부채, 자본의 실질적인 증감 변화를 일으키지 않는 일반적인 약속 및 계약 행위이므로 회계상 거래에 해당하지 않는다."
+        },
+        'a7': {
+            inputs: ['ans-a7-1', 'ans-a7-2'],
+            correct: [
+                ['향상 점수', '향상점수'],
+                ['집단 보상', '집단보상', '보상']
+            ],
+            model: "【단답형 ㉢ 향상 점수 / ㉣ 집단 보상 (또는 보상)】<br>【서술형 모범답안】<br>- ㉠ 수정: 학습 능력 수준에 따라 '서로 다른(이질적인)' 학생들로 소집단을 구성한다.<br>- ㉡ 수정: '교사'가 퀴즈를 출제하여 구성원에 대한 평가를 실시한다."
+        },
+        'a8': {
+            inputs: ['ans-a8-1', 'ans-a8-2'],
+            correct: [
+                ['시장 성장률', '시장성장률'],
+                ['물음표', '문제아', 'Question Mark']
+            ],
+            model: "【단답형 ㉠ 시장 성장률 / ㉡ 물음표 (또는 문제아)】<br>【서술형 모범답안】<br>- 자금 젖소(Cash Cow) 적합 전략: 시장 점유율을 유지하면서 발생하는 유동자금(현금)을 거두어들이는 '유지 및 수확 전략'이 적합하다.<br>- 개(Dog) 적합 전략: 수익성과 성장성이 모두 낮으므로 사업을 축소하거나 매각하는 '철수 전략'이 가장 적합하다."
+        },
+        'a9': {
+            inputs: ['ans-a9-1', 'ans-a9-2'],
+            correct: [
+                ['평균', '평균비용', '평균 비용'],
+                ['한계', '한계비용', '한계 비용']
+            ],
+            model: "【㉠ 평균 / ㉡ 한계】<br>- 독점규제 정책 중 평균비용 가격설정방식(이윤=0 보장수준)과 한계비용 가격설정방식(사회적 최적 자원배분수준)을 의미합니다."
+        },
+        'a10': {
+            inputs: ['ans-a10-1'],
+            correct: [
+                ['추정', '회계추정', '회계 추정']
+            ],
+            model: "【단답형 ㉠ 추정】<br>【서술형 모범답안】<br>- 금액: ₩350<br>- 계산 과정: 감가상각방법의 변경은 회계추정의 변경에 해당하여 전진적으로 적용한다. 2022년도는 취득 2차 연도이므로 월할 계산이 요구된다.<br>  * (₩1,000 × 4/10 × 6/12개월) + (₩1,000 × 3/10 × 6/12개월) = ₩200 + ₩150 = ₩350"
+        },
+        'a11': {
+            inputs: [],
+            correct: [],
+            model: "【서술형 전용 문항 모범답안】<br>- (가) 수출분의 부가가치세법상 공급시기: 2023년 2월 10일 (수출 재화의 선적일)<br>- (나) 매입불공제 내역 회계처리:<br>  (차변) 접대비 550,000원 / (대변) 외상매입금 (또는 미지급금) 550,000원<br>  * 매입세액불공제 대상 거래이므로 부가가치세 대급금을 인식하지 않고, 공급대가 전체를 접대비 비용 항목으로 합산하여 처리합니다."
+        },
+        'a12': {
+            inputs: ['ans-a12-1', 'ans-a12-2', 'ans-a12-3'],
+            correct: [
+                ['자재소요계획', '자재 소요 계획', 'MRP', 'mrp'],
+                ['TO-BE', 'to-be', '투비', '투 비'],
+                ['구축', '구축단계', '구축 단계', 'Construction']
+            ],
+            model: "【㉠ 자재소요계획 (또는 MRP) / ㉡ TO-BE / 모듈 조합화 단계: 구축】<br>- ERP 시스템 발달 및 업무 프로세스 재설계(BPR)에 따른 핵심 정답구조입니다."
+        },
+        'b1': {
+            inputs: ['ans-b1-1', 'ans-b1-2'],
+            correct: [
+                ['재무·회계과', '재무회계과'],
+                ['노무 관리', '노무관리', '노사 관계 실무', '노사관계실무']
+            ],
+            model: "【㉠ 재무·회계과 / ㉡ 노무 관리 (또는 노사 관계 실무)】<br>- 2022 개정 전문교과 전문일반 및 실무과목 분류체계에 기반합니다."
+        },
+        'b2': {
+            inputs: ['ans-b2-1', 'ans-b2-2'],
+            correct: [
+                ['SWOT', 'swot', '스왓'],
+                ['다각화', '다각화전략']
+            ],
+            model: "【㉠ SWOT / ㉡ 다각화】<br>- 내부 역량(강점·약점) 및 외부 환경(기회·위협) 요인을 융합하는 SWOT 분석 매트릭스 도출 과제입니다."
+        },
+        'b3': {
+            inputs: [],
+            correct: [],
+            model: "【서술형 전용 문항 모범답안】<br>- ㉠ 창의적 체험활동 영역 2가지: 진로 활동, 자율 활동<br>- ㉡ 학점 운영 방식: 1학점 범위 내에서 감축하여 편성·운영할 수 있다."
+        },
+        'b4': {
+            inputs: ['ans-b4-1', 'ans-b4-2'],
+            correct: [
+                ['수행', '수행평가'],
+                ['프로젝트', '프로젝트학습', '프로젝트학습법']
+            ],
+            model: "【㉠ 수행 / ㉡ 프로젝트】<br>- 교육과정 총론상 학습자의 주도성과 실천적 과정을 강조하는 평가 및 학습 기법 규칙입니다."
+        },
+        'b5': {
+            inputs: [],
+            correct: [],
+            model: "【서술형 전용 문항 모범답안】<br>- 유가증권 금융상품 총금액: 9,000,000원 (보통주 주식 5,000,000원 + 국공채 4,000,000원)<br>- 요구불예금 개념: 예금주가 환급을 요구하면 언제든지 기한의 제약이나 조건 없이 즉각 입출금이 이루어지는 높은 환금성의 예금이다.<br>- 보호 대상 시중은행 금융상품 총금액: 12,000,000원 (시중은행 정기예금 2,000,000원 + 시중은행 당좌예금 10,000,000원)<br>  * 신협은 신협자체기금으로 보호하며 우체국은 국가가 전액 지급 보장하므로 예금보험공사 보호 대상 총액 집계 시 제외됩니다."
+        },
+        'b6': {
+            inputs: ['ans-b6-1'],
+            correct: [
+                ['손익분기점', '손익 분기 점', 'BEP', 'bep']
+            ],
+            model: "【단답형 ㉠ 손익분기점 (또는 BEP)】<br>【서술형 모범답안】<br>- 수량: 20,000개<br>- 계산 과정:<br>  * 단위당 판매가격 = 100,000,000원 / 10,000개 = 10,000원<br>  * 단위당 변동원가 = 80,000,000원 / 10,000개 = 8,000원<br>  * 단위당 공헌이익 = 10,000원 - 8,000원 = 2,000원<br>  * 판매 수량 = (고정원가 10,000,000원 + 목표 영업이익 30,000,000원) / 단위당 공헌이익 2,000원 = 20,000개"
+        },
+        'b7': {
+            inputs: ['ans-b7-1'],
+            correct: [
+                ['10', '10배']
+            ],
+            model: "【단답형 ㉠ 10】<br>【서술형 모범답안】<br>- 계산 과정: 총자산(500원) / 자기자본(50원) = 10<br>- 새로운 레버리지 비율: 5.5<br>- 산출 근거: 지분증권 가치 평가가 50원에서 100원으로 증가함에 따라 자산총계가 550원이 되며, 증가된 차익 50원은 자기자본(이익잉여금 또는 평가손익) 항목에 가산되므로 자기자본 총액 역시 100원으로 증가한다. 따라서 새로운 레버리지 비율은 550원 / 100원 = 5.5가 된다."
+        },
+        'b8': {
+            inputs: [],
+            correct: [],
+            model: "【서술형 전용 문항 모범답안】<br>- 금액: ₩300<br>- 계산 과정: 예상되는 총 제품보증의무액은 (1,000개 × 5% × ₩10) = ₩500이다.<br>  당기 중 실제 의무 이행을 통해 현금 지출된 비용 (20개 × ₩10) = ₩200을 기 충당부채에서 차감하여 반영하므로, 당기말 재무상태표상 결산 잔액으로 공시할 제품보증충당부채는 ₩500 - ₩200 = ₩300이 된다."
+        },
+        'b9': {
+            inputs: ['ans-b9-1'],
+            correct: [
+                ['DDP', 'ddp']
+            ],
+            model: "【단답형 ㉠ DDP】<br>【서술형 모범답안】<br>- 담보조건 차이점: 인코텀즈 2020 규칙 기준, CIF 조건에서는 매도인이 최소 담보조건인 협회적하약관 ICC(C) 조건으로 적하보험에 가입할 의무를 부담하나, CIP 조건에서는 매도인이 최대 담보 범위인 ICC(A) 조건으로 보험 계약을 체결하여 부보해야 할 기본 의무가 부과된다."
+        },
+        'b10': {
+            inputs: [],
+            correct: [],
+            model: "【서술형 전용 문항 모범답안】<br>- 운송 화물의 환적 가능 여부: 환적 가능하다.<br>- 개설은행의 수리 가능 여부: 수리 가능하다.<br>- 이유 규정 제시: UCP 600 제23조 항공운송서류 심사 규정에 의거하여, 복합 구간이나 항공 운송 전 구간이 하나의 단일 항공운송서류에 의해 포괄 및 증명되는 구조라면 신용장 원본에서 '환적 금지(Transhipment Not Allowed)'를 명시하고 있더라도 은행은 환적 예정임이 표시된 서류를 정당하게 수리하여야 하기 때문이다."
+        },
+        'b11': {
+            inputs: ['ans-b11-1', 'ans-b11-2'],
+            correct: [
+                ['총톤수', '총 톤수'],
+                ['순톤수', '순 톤수']
+            ],
+            model: "【단답형 ㉠ 총톤수 / ㉡ 순톤수】<br>【서술형 모범답안】<br>- 산출세액: 800,000원<br>- 계산 과정:<br>  * 개별선박표준이익 과세표준은 실제 수익 창출이 가능한 공간 단위인 '순톤수'를 적용하여 산출하므로 순톤수 8,000톤이 기준이 된다.<br>  * 개별선박표준이익 = 8,000톤 × 10원 × 100일 × 100% = 8,000,000원<br>  * 법인세 산출세액 = 과세표준 8,000,000원 × 세율 10% = 800,000원"
+        }
+    };
+
+    // CBT 자동 채점 실행 함수
+    function gradeCBT() {
+        let totalGradedInputs = 0;
+        let totalCorrectInputs = 0;
+
+        // 모든 매핑 데이터를 루프 돌며 사용자 입력 검증
+        for (let qKey in answerKey) {
+            let qData = answerKey[qKey];
+            let isAllInputCorrect = true;
+            let fbHtml = "";
+
+            // 단답형 입력 폼이 있는 경우에만 처리
+            if (qData.inputs.length > 0) {
+                qData.inputs.forEach((inputId, idx) => {
+                    totalGradedInputs++;
+                    let userVal = document.getElementById(inputId).value.trim().replace(/\s+/g, '').toLowerCase();
+                    let correctList = qData.correct[idx].map(v => v.replace(/\s+/g, '').toLowerCase());
+
+                    if (correctList.includes(userVal)) {
+                        totalCorrectInputs++;
+                        fbHtml += `<div class="correct-badge">✓ [단답 항목 ${idx+1}] 정답입니다.</div>`;
+                    } else {
+                        isAllInputCorrect = false;
+                        fbHtml += `<div class="incorrect-badge">✗ [단답 항목 ${idx+1}] 정답과 일치하지 않습니다. (입력값: ${document.getElementById(inputId).value || '미입력'})</div>`;
+                    }
+                });
+            }
+
+            // 개별 카드 테두리 색상 효과 피드백 부여
+            let cardElem = document.getElementById('card-' + qKey);
+            if (qData.inputs.length > 0) {
+                if (isAllInputCorrect) {
+                    cardElem.style.borderColor = "#38a169";
+                    cardElem.style.boxShadow = "0 0 10px rgba(56, 161, 105, 0.15)";
+                } else {
+                    cardElem.style.borderColor = "#e53e3e";
+                    cardElem.style.boxShadow = "0 0 10px rgba(229, 62, 62, 0.15)";
+                }
+            }
+
+            // 상세 모범 정답 해설 가독 영역 동적 출력
+            let fbDiv = document.getElementById('fb-' + qKey);
+            fbDiv.innerHTML = fbHtml + `
+                <div class="answer-box">
+                    <div class="answer-title">▶ 채점 기준 및 공식 모범 답안</div>
+                    <div class="answer-text">${qData.model}</div>
+                </div>
+            `;
+            fbDiv.style.display = "block";
+        }
+
+        // 결과 합산 판넬 활성화 및 비율 산출
+        let resultBox = document.getElementById('result-box');
+        let scoreTxt = document.getElementById('score-txt');
+        let percentage = Math.round((totalCorrectInputs / totalGradedInputs) * 100);
+
+        scoreTxt.innerHTML = `채점 완료: 단답형 총 ${totalGradedInputs}개 중 ${totalCorrectInputs}개 일치! (정답률: ${percentage}%)`;
+        resultBox.style.display = "block";
+
+        // 화면 포커스를 스무스하게 최하단 결과창으로 이동
+        window.scrollTo({
+            top: resultBox.offsetTop - 100,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+</body>
+</html>
